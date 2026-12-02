@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="Rapsys\AirBundle\Entity\User" repository-class="Rapsys\AirBundle\Repository\UserRepository" table="users">
+    <field name="city" type="string" length="64" nullable="true" />
+    <field name="phone" type="string" length="16" nullable="true" />
+    <field name="pseudonym" type="string" length="32" nullable="true" />
+    <field name="zipcode" type="string" length="5" nullable="true" />
+    <field name="mid" type="string" length="254" nullable="true" />
+    <field name="mip" type="string" length="39" nullable="true" />
+    <one-to-many field="applications" target-entity="Rapsys\AirBundle\Entity\Application" mapped-by="user" fetch="LAZY" />
+    <one-to-many field="snippets" target-entity="Rapsys\AirBundle\Entity\Snippet" mapped-by="user" fetch="LAZY" />
+    <one-to-many field="googleTokens" target-entity="Rapsys\AirBundle\Entity\GoogleToken" mapped-by="user" fetch="LAZY" />
+    <many-to-one field="country" target-entity="Rapsys\AirBundle\Entity\Country" inversed-by="users" fetch="LAZY">
+      <join-columns>
+        <join-column name="country_id" referenced-column-name="id" />
+      </join-columns>
+    </many-to-one>
+    <many-to-many field="dances" target-entity="Rapsys\AirBundle\Entity\Dance" inversed-by="users" fetch="LAZY">
+      <join-table name="users_dances">
+        <join-columns>
+          <join-column name="user_id" referenced-column-name="id" />
+        </join-columns>
+        <inverse-join-columns>
+          <join-column name="dance_id" referenced-column-name="id" />
+        </inverse-join-columns>
+      </join-table>
+    </many-to-many>
+    <many-to-many field="subscribers" target-entity="Rapsys\AirBundle\Entity\User" mapped-by="subscriptions" fetch="LAZY" />
+    <many-to-many field="subscriptions" target-entity="Rapsys\AirBundle\Entity\User" inversed-by="subscribers" fetch="LAZY">
+      <join-table name="users_subscriptions">
+        <join-columns>
+          <join-column name="user_id" referenced-column-name="id" />
+        </join-columns>
+        <inverse-join-columns>
+          <join-column name="subscribed_id" referenced-column-name="id" />
+        </inverse-join-columns>
+      </join-table>
+    </many-to-many>
+    <many-to-many field="locations" target-entity="Rapsys\AirBundle\Entity\Location" inversed-by="users" fetch="LAZY">
+      <join-table name="users_locations">
+        <join-columns>
+          <join-column name="user_id" referenced-column-name="id" />
+        </join-columns>
+        <inverse-join-columns>
+          <join-column name="location_id" referenced-column-name="id" />
+        </inverse-join-columns>
+      </join-table>
+    </many-to-many>
+    <association-overrides>
+      <association-override name="groups">
+        <join-table name="users_groups">
+          <join-columns>
+            <join-column name="user_id" referenced-column-name="id" />
+          </join-columns>
+          <inverse-join-columns>
+            <join-column name="group_id" referenced-column-name="id" />
+          </inverse-join-columns>
+        </join-table>
+      </association-override>
+    </association-overrides>
+  </entity>
+</doctrine-mapping>

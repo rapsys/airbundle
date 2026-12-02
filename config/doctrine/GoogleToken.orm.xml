@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+  <entity name="Rapsys\AirBundle\Entity\GoogleToken" repository-class="Rapsys\AirBundle\Repository\GoogleTokenRepository" table="google_tokens">
+    <id name="id" type="integer">
+      <generator strategy="AUTO" />
+      <options>
+        <option name="unsigned">true</option>
+      </options>
+    </id>
+    <field name="mail" type="string" length="254" />
+    <field name="access" type="string" length="2048" />
+    <field name="refresh" type="string" length="512" nullable="true" />
+    <field name="expired" type="datetime" />
+    <field name="created" type="datetime" />
+    <field name="updated" type="datetime" />
+    <one-to-many field="googleCalendars" target-entity="Rapsys\AirBundle\Entity\GoogleCalendar" mapped-by="googleToken" fetch="LAZY" />
+    <many-to-one field="user" target-entity="Rapsys\AirBundle\Entity\User" inversed-by="googleTokens" fetch="LAZY">
+      <join-columns>
+        <join-column name="user_id" referenced-column-name="id" nullable="false" />
+      </join-columns>
+    </many-to-one>
+    <unique-constraints>
+      <unique-constraint name="user_mail" columns="user_id,mail" />
+    </unique-constraints>
+    <lifecycle-callbacks>
+      <lifecycle-callback type="preUpdate" method="preUpdate" />
+    </lifecycle-callbacks>
+  </entity>
+</doctrine-mapping>
