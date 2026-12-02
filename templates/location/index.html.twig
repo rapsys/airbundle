@@ -8,12 +8,12 @@
 			{% if locations is defined and locations %}
 				{% if multimap is defined and multimap %}
 					<div class="multimap">
-						<a href="{{ multimap.link }}" title="{{ multimap.caption }}">
+						{#<a href="{{ multimap.link }}" title="{{ multimap.caption }}">#}
 							<figure>
 								<img src="{{ multimap.src }}" alt="{{ multimap.caption }}"{# width="{{ multimap.width }}" height="{{ multimap.height }}" #} />
 								<figcaption>{{ multimap.caption }}</figcaption>
 							</figure>
-						</a>
+						{#</a>#}
 					</div>
 				{% endif %}
 				{% if forms.locations is defined %}

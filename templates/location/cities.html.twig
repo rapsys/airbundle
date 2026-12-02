@@ -15,12 +15,12 @@
 							<div class="panel">
 								{% if city.multimap is defined and city.multimap %}
 									<div class="multimap">
-										<a href="{{ city.multimap.link }}" title="{{ city.multimap.caption }}">
+										{#<a href="{{ city.multimap.link }}" title="{{ city.multimap.caption }}">#}
 											<figure>
 												<img src="{{ city.multimap.src }}" alt="{{ city.multimap.caption }}" width="{{ city.multimap.width }}" height="{{ city.multimap.height }}" />
 												<figcaption>{{ city.multimap.caption }}</figcaption>
 											</figure>
-										</a>
+										{#</a>#}
 									</div>
 								{% endif %}
 								<ul class="grid">

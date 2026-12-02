@@ -30,10 +30,10 @@
 					{% endif %}
 				{% endfor %}
 			{% endif %}
-			{# stylesheet '//fonts.googleapis.com/css?family=Irish+Grover' '//fonts.googleapis.com/css?family=La+Belle+Aurore' '@RapsysAirBundle/Resources/public/css/{reset,screen}.css' #}
+			{# stylesheet '//fonts.googleapis.com/css?family=Irish+Grover' '//fonts.googleapis.com/css?family=La+Belle+Aurore' '@RapsysAirBundle/public/css/{reset,screen}.css' #}
 			{% stopwatch 'stylesheet' %}
 				{% stylesheet '@RapsysAir/css/{reset,droidsans,lemon,notoemoji,screen}.css' %}
-					<link rel="stylesheet" type="text/css" href="{{ asset_url }}?20221024100144" />
+					<link rel="stylesheet" type="text/css" href="{{ asset }}?{{ 'now'|date('U') }}" />
 				{% endstylesheet %}
 			{% endstopwatch %}
 			{% if canonical is defined and canonical %}
