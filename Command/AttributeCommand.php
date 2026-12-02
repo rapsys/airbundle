@@ -26,7 +26,7 @@ class AttributeCommand extends DoctrineCommand {
 	const SUCCESS = 0;
 
 	///Configure attribute command
-	protected function configure() {
+	protected function configure(): void {
 		//Configure the class
 		$this
 			//Set name

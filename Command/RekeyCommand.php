@@ -25,7 +25,7 @@ class RekeyCommand extends DoctrineCommand {
 	/**
 	 * Configure attribute command
 	 */
-	protected function configure() {
+	protected function configure(): void {
 		//Configure the class
 		$this
 			//Set name
