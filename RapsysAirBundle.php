@@ -62,6 +62,6 @@ class RapsysAirBundle extends Bundle {
 	 */
 	public static function getVersion(): string {
 		//Return version
-		return '0.5.1';
+		return '0.6.0';
 	}
 }
