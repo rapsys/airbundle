@@ -21,7 +21,7 @@ class SnippetType extends AbstractType {
 	/**
 	 * {@inheritdoc}
 	 */
-	public function buildForm(FormBuilderInterface $form, array $options): FormBuilderInterface {
+	public function buildForm(FormBuilderInterface $form, array $options): void {
 		//Start build form
 		$form
 			//Add locale, location and user hidden fields
@@ -76,9 +76,6 @@ class SnippetType extends AbstractType {
 
 		//Add submit
 		$form->add('submit', SubmitType::class, ['label' => 'Send', 'attr' => ['class' => 'submit']]);
-
-		//Return form builder
-		return $form;
 	}
 
 	/**
