@@ -12,8 +12,8 @@
 namespace Rapsys\AirBundle;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\Repository\RepositoryFactory;
-use Doctrine\Persistence\ObjectRepository;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -45,7 +45,7 @@ final class Factory implements RepositoryFactory {
 	/**
 	 * {@inheritdoc}
 	 */
-	public function getRepository(EntityManagerInterface $entityManager, mixed $entityName): ObjectRepository {
+	public function getRepository(EntityManagerInterface $entityManager, mixed $entityName): EntityRepository {
 		//Set repository hash
 		$repositoryHash = $entityManager->getClassMetadata($entityName)->getName() . spl_object_hash($entityManager);
 
@@ -65,7 +65,7 @@ final class Factory implements RepositoryFactory {
 	 * @param EntityManagerInterface $entityManager The EntityManager instance.
 	 * @param string $entityName The name of the entity.
 	 */
-	private function createRepository(EntityManagerInterface $entityManager, string $entityName): ObjectRepository {
+	private function createRepository(EntityManagerInterface $entityManager, string $entityName): EntityRepository {
 		//Get class metadata
 		$metadata = $entityManager->getClassMetadata($entityName);
 
