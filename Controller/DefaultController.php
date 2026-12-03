@@ -145,7 +145,7 @@ class DefaultController extends AbstractController {
 					$this->mailer->send($message);
 
 					//Redirect on the same route with sent=1 to cleanup form
-					return $this->redirectToRoute($request->get('_route'), ['sent' => 1]+$request->get('_route_params'));
+					return $this->redirectToRoute($request->attributes->get('_route'), ['sent' => 1]+$request->attributes->get('_route_params'));
 				//Catch obvious transport exception
 				} catch(TransportExceptionInterface $e) {
 					if ($message = $e->getMessage()) {
@@ -233,8 +233,9 @@ class DefaultController extends AbstractController {
 			}
 
 			//Add multi
-			$this->context['multimap'] = $this->image->getMulti($coordinates);
-			#$this->translator->trans('Libre Air cities sector map'), $this->modified->getTimestamp(), $locations
+			#TODO: add multimap.link here ???
+			//$this->context['multimap'] = $this->map->getMultiMap($this->translator->trans('Libre Air cities sector map'), $this->modified->getTimestamp(), $coordinates);
+			$this->context['multimap'] = $this->image->getMulti($coordinates) + ['caption' => $this->translator->trans('Libre Air cities sector map')];
 
 			//Set cities
 			$cities = array_map(function ($v) { return $v['in']; }, $this->context['cities']);
@@ -565,8 +566,22 @@ class DefaultController extends AbstractController {
 			}
 		}
 
-		//Add multi map
-		$this->context['multimap'] = $this->map->getMultiMap($this->context['user']['multimap'], $this->modified->getTimestamp(), $this->context['locations']);
+		//With locations
+		if (!empty($this->context['locations'])) {
+			//Set coordinates
+			$coordinates = [];
+
+			//Iterate on each locations
+			foreach($this->context['locations'] as $location) {
+				//Add coordinates
+				$coordinates[] = [ $location['latitude'], $location['longitude'] ];
+			}
+
+			//Add multi map
+			#TODO: add multimap.link here ???
+			//$this->context['multimap'] = $this->map->getMultiMap($this->context['user']['multimap'], $this->modified->getTimestamp(), $this->context['locations']);
+			$this->context['multimap'] = $this->image->getMulti($coordinates) + ['caption' => $this->context['user']['multimap']];
+		}
 
 		//Set keywords
 		$this->context['keywords'] = [
