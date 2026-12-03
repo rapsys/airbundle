@@ -11,10 +11,12 @@
 
 namespace Rapsys\AirBundle\Repository;
 
+use Rapsys\AirBundle\Repository;
+
 /**
  * SnippetRepository
  */
-class SnippetRepository extends \Doctrine\ORM\EntityRepository {
+class SnippetRepository extends Repository {
 	/**
 	 * Find snippets by user id, locale and index by location id
 	 *
@@ -24,7 +26,7 @@ class SnippetRepository extends \Doctrine\ORM\EntityRepository {
 	 */
 	public function findByUserIdLocaleIndexByLocationId(int $userId, string $locale): array {
 		//Fetch snippets
-		$ret = $this->_em
+		$ret = $this->manager
 			->createQuery('SELECT s FROM Rapsys\AirBundle\Entity\Snippet s INDEX BY s.location WHERE s.locale = :locale and s.user = :user')
 			->setParameter('user', $userId)
 			->setParameter('locale', $locale)

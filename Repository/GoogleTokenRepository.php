@@ -95,8 +95,8 @@ SQL;
 			->addScalarResult('uid', 'uid', 'integer')
 			->addScalarResult('access', 'access', 'string')
 			->addScalarResult('refresh', 'refresh', 'string')
-			->addScalarResult('created', 'created', 'datetime')
-			->addScalarResult('expired', 'expired', 'datetime')
+			->addScalarResult('created', 'created', 'datetime_immutable')
+			->addScalarResult('expired', 'expired', 'datetime_immutable')
 			->addScalarResult('cids', 'cids', 'string')
 			->addScalarResult('cmails', 'cmails', 'string')
 			->addScalarResult('csummaries', 'csummaries', 'string')
@@ -109,7 +109,7 @@ SQL;
 		$result = [];
 
 		//Get tokens
-		$tokens = $this->_em
+		$tokens = $this->manager
 			->createNativeQuery($req, $rsm)
 			->getArrayResult();
 

@@ -73,10 +73,10 @@ SQL;
 			->addScalarResult('longitude', 'longitude', 'float')
 			->addScalarResult('indoor', 'indoor', 'boolean')
 			->addScalarResult('count', 'count', 'integer')
-			->addScalarResult('updated', 'updated', 'datetime');
+			->addScalarResult('updated', 'updated', 'datetime_immutable');
 
 		//Get result
-		$result = $this->_em
+		$result = $this->manager
 			->createNativeQuery($req, $rsm)
 			->setParameter('begin', $period->getStartDate())
 			->setParameter('end', $period->getEndDate())
@@ -174,11 +174,11 @@ SQL;
 			->addScalarResult('indoors', 'indoors', 'string')
 			//XXX: is a string because of \n separator
 			->addScalarResult('counts', 'counts', 'string')
-			->addScalarResult('modified', 'modified', 'datetime')
+			->addScalarResult('modified', 'modified', 'datetime_immutable')
 			->addIndexByScalar('city');
 
 		//Get result
-		$result = $this->_em
+		$result = $this->manager
 			->createNativeQuery($req, $rsm)
 			->setParameter('begin', $period->getStartDate())
 			->setParameter('end', $period->getEndDate())
@@ -291,11 +291,11 @@ SQL;
 			->addScalarResult('city', 'city', 'string')
 			->addScalarResult('latitude', 'latitude', 'float')
 			->addScalarResult('longitude', 'longitude', 'float')
-			->addScalarResult('updated', 'updated', 'datetime')
+			->addScalarResult('updated', 'updated', 'datetime_immutable')
 			->addIndexByScalar('city');
 
 		//Get result
-		$result = $this->_em
+		$result = $this->manager
 			->createNativeQuery($req, $rsm)
 			->setParameter('latitude', $latitude)
 			->setParameter('longitude', $longitude)
@@ -396,13 +396,13 @@ SQL;
 			->addScalarResult('title', 'title', 'string')
 			->addScalarResult('latitude', 'latitude', 'float')
 			->addScalarResult('longitude', 'longitude', 'float')
-			->addScalarResult('created', 'created', 'datetime')
-			->addScalarResult('updated', 'updated', 'datetime')
-			->addScalarResult('modified', 'modified', 'datetime')
+			->addScalarResult('created', 'created', 'datetime_immutable')
+			->addScalarResult('updated', 'updated', 'datetime_immutable')
+			->addScalarResult('modified', 'modified', 'datetime_immutable')
 			->addScalarResult('count', 'count', 'integer');
 
 		//Get result
-		$result = $this->_em
+		$result = $this->manager
 			->createNativeQuery($req, $rsm)
 			->setParameter('begin', $period->getStartDate())
 			->setParameter('end', $period->getEndDate())
@@ -529,14 +529,14 @@ SQL;
 			->addScalarResult('city', 'city', 'string')
 			->addScalarResult('latitude', 'latitude', 'float')
 			->addScalarResult('longitude', 'longitude', 'float')
-			->addScalarResult('created', 'created', 'datetime')
-			->addScalarResult('updated', 'updated', 'datetime')
-			->addScalarResult('modified', 'modified', 'datetime')
+			->addScalarResult('created', 'created', 'datetime_immutable')
+			->addScalarResult('updated', 'updated', 'datetime_immutable')
+			->addScalarResult('modified', 'modified', 'datetime_immutable')
 			->addScalarResult('pcount', 'pcount', 'integer')
 			->addScalarResult('tcount', 'tcount', 'integer');
 
 		//Get result
-		$result = $this->_em
+		$result = $this->manager
 			->createNativeQuery($req, $rsm)
 			->setParameter('begin', $period->getStartDate())
 			->setParameter('end', $period->getEndDate())
@@ -624,14 +624,14 @@ SQL;
 			->addScalarResult('longitude', 'longitude', 'float')
 			->addScalarResult('indoor', 'indoor', 'boolean')
 			->addScalarResult('zipcode', 'zipcode', 'string')
-			->addScalarResult('modified', 'modified', 'datetime')
+			->addScalarResult('modified', 'modified', 'datetime_immutable')
 			->addScalarResult('city_id', 'city_id', 'integer')
 			->addScalarResult('city_latitude', 'city_latitude', 'float')
 			->addScalarResult('city_longitude', 'city_longitude', 'float')
 			->addIndexByScalar('id');
 
 		//Get result
-		$result = $this->_em
+		$result = $this->manager
 			->createNativeQuery($req, $rsm)
 			->setParameter('id', $id)
 			->getOneOrNullResult();
@@ -753,7 +753,7 @@ WHERE ul.user_id = :id';
 			->addFieldResult('l', 'title', 'title');
 
 		//Send result
-		return $this->_em
+		return $this->manager
 			->createNativeQuery($req, $rsm)
 			->setParameter('id', $userId)
 			->getResult();

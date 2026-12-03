@@ -44,7 +44,7 @@ class SlotRepository extends Repository {
 			->addIndexByScalar('id');
 
 		//Fetch result
-		$res = $this->_em
+		$res = $this->manager
 			->createNativeQuery($req, $rsm)
 			->getResult();
 
