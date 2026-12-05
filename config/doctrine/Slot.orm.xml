@@ -8,8 +8,8 @@
       </options>
     </id>
     <field name="title" type="string" length="16" />
-    <field name="created" type="datetime" />
-    <field name="updated" type="datetime" />
+    <field name="created" type="datetime_immutable" />
+    <field name="updated" type="datetime_immutable" />
     <one-to-many field="sessions" target-entity="Rapsys\AirBundle\Entity\Session" mapped-by="slot" fetch="LAZY" />
     <lifecycle-callbacks>
       <lifecycle-callback type="preUpdate" method="preUpdate" />

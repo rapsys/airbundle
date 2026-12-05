@@ -19,9 +19,9 @@
     <field name="temperature" type="float" nullable="true" />
     <field name="temperaturemin" type="float" nullable="true" />
     <field name="temperaturemax" type="float" nullable="true" />
-	<field name="locked" type="datetime" nullable="true" />
-	<field name="created" type="datetime" />
-	<field name="updated" type="datetime" />
+	<field name="locked" type="datetime_immutable" nullable="true" />
+	<field name="created" type="datetime_immutable" />
+	<field name="updated" type="datetime_immutable" />
 	<many-to-one field="location" target-entity="Rapsys\AirBundle\Entity\Location" inversed-by="sessions" fetch="LAZY" />
 	<many-to-one field="slot" target-entity="Rapsys\AirBundle\Entity\Slot" inversed-by="sessions" fetch="LAZY" />
     <one-to-many field="applications" target-entity="Rapsys\AirBundle\Entity\Application" mapped-by="session" fetch="LAZY" />

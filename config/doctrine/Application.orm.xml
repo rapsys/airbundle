@@ -8,9 +8,9 @@
       </options>
     </id>
     <field name="score" type="float" nullable="true" />
-    <field name="canceled" type="datetime" nullable="true" />
-    <field name="created" type="datetime" />
-    <field name="updated" type="datetime" />
+    <field name="canceled" type="datetime_immutable" nullable="true" />
+    <field name="created" type="datetime_immutable" />
+    <field name="updated" type="datetime_immutable" />
     <many-to-one field="dance" target-entity="Rapsys\AirBundle\Entity\Dance" inversed-by="applications" fetch="LAZY">
       <join-columns>
         <join-column name="dance_id" referenced-column-name="id" />

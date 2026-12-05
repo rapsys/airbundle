@@ -9,9 +9,9 @@
     </id>
     <field name="mail" type="string" length="1024" />
     <field name="summary" type="string" length="255" />
-    <field name="synchronized" type="datetime" />
-    <field name="created" type="datetime" />
-    <field name="updated" type="datetime" />
+    <field name="synchronized" type="datetime_immutable" />
+    <field name="created" type="datetime_immutable" />
+    <field name="updated" type="datetime_immutable" />
     <many-to-one field="googleToken" target-entity="Rapsys\AirBundle\Entity\GoogleToken" inversed-by="googleCalendars" fetch="LAZY">
       <join-columns>
         <join-column name="google_token_id" referenced-column-name="id" nullable="false" />

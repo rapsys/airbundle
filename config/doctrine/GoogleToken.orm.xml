@@ -10,9 +10,9 @@
     <field name="mail" type="string" length="254" />
     <field name="access" type="string" length="2048" />
     <field name="refresh" type="string" length="512" nullable="true" />
-    <field name="expired" type="datetime" />
-    <field name="created" type="datetime" />
-    <field name="updated" type="datetime" />
+    <field name="expired" type="datetime_immutable" />
+    <field name="created" type="datetime_immutable" />
+    <field name="updated" type="datetime_immutable" />
     <one-to-many field="googleCalendars" target-entity="Rapsys\AirBundle\Entity\GoogleCalendar" mapped-by="googleToken" fetch="LAZY" />
     <many-to-one field="user" target-entity="Rapsys\AirBundle\Entity\User" inversed-by="googleTokens" fetch="LAZY">
       <join-columns>

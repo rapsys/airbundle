@@ -16,8 +16,8 @@
 	<field name="longitude" type="decimal" precision="9" scale="6" />
     <field name="indoor" type="boolean" />
     <field name="hotspot" type="boolean" />
-	<field name="created" type="datetime" />
-	<field name="updated" type="datetime" />
+	<field name="created" type="datetime_immutable" />
+	<field name="updated" type="datetime_immutable" />
     <one-to-many field="sessions" target-entity="Rapsys\AirBundle\Entity\Session" mapped-by="location" fetch="LAZY" />
     <one-to-many field="snippets" target-entity="Rapsys\AirBundle\Entity\Snippet" mapped-by="location" fetch="LAZY" />
 	<many-to-many field="users" target-entity="Rapsys\AirBundle\Entity\User" mapped-by="locations" fetch="LAZY" />

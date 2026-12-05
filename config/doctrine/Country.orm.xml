@@ -10,8 +10,8 @@
     <field name="code" type="string" length="2" nullable="false" />
     <field name="alpha" type="string" length="3" nullable="false" />
     <field name="title" type="string" length="64" nullable="false" />
-    <field name="created" type="datetime" />
-    <field name="updated" type="datetime" />
+    <field name="created" type="datetime_immutable" />
+    <field name="updated" type="datetime_immutable" />
     <one-to-many field="users" target-entity="Rapsys\AirBundle\Entity\User" mapped-by="country" fetch="LAZY" />
     <unique-constraints>
       <unique-constraint name="code" columns="code" />

@@ -21,8 +21,8 @@
     <field name="donate" type="string" length="254" nullable="true" />
     <field name="link" type="string" length="254" nullable="true" />
     <field name="profile" type="string" length="254" nullable="true" />
-    <field name="created" type="datetime" />
-    <field name="updated" type="datetime" />
+    <field name="created" type="datetime_immutable" />
+    <field name="updated" type="datetime_immutable" />
     <many-to-one field="location" target-entity="Rapsys\AirBundle\Entity\Location" inversed-by="snippets" fetch="LAZY">
       <join-columns>
         <join-column name="location_id" referenced-column-name="id" />

@@ -9,8 +9,8 @@
     </id>
     <field name="name" type="string" length="32" />
     <field name="type" type="string" length="32" />
-    <field name="created" type="datetime" />
-    <field name="updated" type="datetime" />
+    <field name="created" type="datetime_immutable" />
+    <field name="updated" type="datetime_immutable" />
     <one-to-many field="applications" target-entity="Rapsys\AirBundle\Entity\Application" mapped-by="dance" fetch="LAZY" />
     <many-to-many field="users" target-entity="Rapsys\AirBundle\Entity\User" mapped-by="dances" fetch="LAZY" />
     <unique-constraints>
