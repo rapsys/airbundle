@@ -139,10 +139,10 @@ SQL;
 		//Declare all fields
 		//XXX: see vendor/doctrine/dbal/lib/Doctrine/DBAL/Types/Types.php
 		$rsm->addScalarResult('id', 'id', 'integer')
-			->addScalarResult('date', 'date', 'date')
-			->addScalarResult('begin', 'begin', 'time')
+			->addScalarResult('date', 'date', 'date_immutable')
+			->addScalarResult('begin', 'begin', 'time_immutable')
 			->addScalarResult('start', 'start', 'datetime_immutable')
-			->addScalarResult('length', 'length', 'time')
+			->addScalarResult('length', 'length', 'time_immutable')
 			->addScalarResult('stop', 'stop', 'datetime_immutable')
 			->addScalarResult('rainfall', 'rainfall', 'float')
 			->addScalarResult('rainrisk', 'rainrisk', 'float')
@@ -585,7 +585,7 @@ SQL;
 		//XXX: see vendor/doctrine/dbal/lib/Doctrine/DBAL/Types/Types.php
 		//addScalarResult($sqlColName, $resColName, $type = 'string');
 		$rsm->addScalarResult('id', 'id', 'integer')
-			->addScalarResult('date', 'date', 'date')
+			->addScalarResult('date', 'date', 'date_immutable')
 			->addScalarResult('rainrisk', 'rainrisk', 'float')
 			->addScalarResult('rainfall', 'rainfall', 'float')
 			->addScalarResult('realfeel', 'realfeel', 'float')
@@ -1058,7 +1058,7 @@ SQL;
 		//addScalarResult($sqlColName, $resColName, $type = 'string');
 		$rsm
 			->addScalarResult('id', 'id', 'integer')
-			->addScalarResult('date', 'date', 'date')
+			->addScalarResult('date', 'date', 'date_immutable')
 			->addScalarResult('locked', 'locked', 'datetime_immutable')
 			->addScalarResult('modified', 'modified', 'datetime_immutable')
 			->addScalarResult('start', 'start', 'datetime_immutable')
@@ -1185,7 +1185,7 @@ SQL;
 		//XXX: see vendor/doctrine/dbal/lib/Doctrine/DBAL/Types/Types.php
 		//addScalarResult($sqlColName, $resColName, $type = 'string');
 		$rsm->addScalarResult('id', 'id', 'integer')
-			->addScalarResult('date', 'date', 'date')
+			->addScalarResult('date', 'date', 'date_immutable')
 			->addScalarResult('locked', 'locked', 'datetime_immutable')
 			->addScalarResult('updated', 'updated', 'datetime_immutable')
 			->addScalarResult('start', 'start', 'datetime_immutable')
