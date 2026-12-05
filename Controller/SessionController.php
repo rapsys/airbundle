@@ -328,10 +328,21 @@ class SessionController extends AbstractController {
 		}
 
 		//Add map
-		$this->context['map'] = $this->map->getMap($this->context['session']['location']['map'], $this->modified->getTimestamp(), $this->context['session']['location']['latitude'], $this->context['session']['location']['longitude']);
+		#$this->context['map'] = $this->map->getMap($this->context['session']['location']['map'], $this->modified->getTimestamp(), $this->context['session']['location']['latitude'], $this->context['session']['location']['longitude']);
+		$this->context['map'] = $this->image->getMap($this->context['session']['location']['latitude'], $this->context['session']['location']['longitude']) + ['caption' => $this->context['session']['location']['map']];
+
+		//Set coordinates
+		$coordinates = [];
+
+		//Iterate on each locations
+		foreach($this->context['locations'] as $location) {
+			//Add coordinates
+			$coordinates[] = [ $location['latitude'], $location['longitude'] ];
+		}
 
 		//Add multi map
-		$this->context['multimap'] = $this->map->getMultiMap($this->context['session']['location']['multimap'], $this->modified->getTimestamp(), $this->context['locations']);
+		#$this->context['multimap'] = $this->map->getMultiMap($this->context['session']['location']['multimap'], $this->modified->getTimestamp(), $this->context['locations']);
+		$this->context['multimap'] = $this->image->getMulti($coordinates) + ['caption' => $this->context['session']['location']['multimap']];
 
 		//Set canonical
 		$this->context['canonical'] = $this->context['session']['canonical'];
@@ -410,7 +421,7 @@ class SessionController extends AbstractController {
 				],
 				$this->context['session']['location']['at'] => [
 					'align' => 'right',
-					'font' => 'labelleaurore',
+					'font' => 'irishgrover',
 					'size' => 75
 				]
 			],
