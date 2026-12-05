@@ -29,22 +29,22 @@ class Session {
 	/**
 	 * Begin time
 	 */
-	private ?\DateTime $begin = null;
+	private ?\DateTimeImmutable $begin = null;
 
 	/**
 	 * Computed start datetime
 	 */
-	private ?\DateTime $start = null;
+	private ?\DateTimeImmutable $start = null;
 
 	/**
 	 * Length time
 	 */
-	private ?\DateTime $length = null;
+	private ?\DateTimeImmutable $length = null;
 
 	/**
 	 * Computed stop datetime
 	 */
-	private ?\DateTime $stop = null;
+	private ?\DateTimeImmutable $stop = null;
 
 	/**
 	 * Premium
@@ -94,17 +94,17 @@ class Session {
 	/**
 	 * Lock datetime
 	 */
-	private ?\DateTime $locked = null;
+	private ?\DateTimeImmutable $locked = null;
 
 	/**
 	 * Create datetime
 	 */
-	private \DateTime $created;
+	private \DateTimeImmutable $created;
 
 	/**
 	 * Update datetime
 	 */
-	private \DateTime $updated;
+	private \DateTimeImmutable $updated;
 
 	/**
 	 * Application instance
@@ -119,10 +119,10 @@ class Session {
 	/**
 	 * Constructor
 	 */
-	public function __construct(private \DateTime $date, private Location $location, private Slot $slot) {
+	public function __construct(private \DateTimeImmutable $date, private Location $location, private Slot $slot) {
 		//Set defaults
-		$this->created = new \DateTime('now');
-		$this->updated = new \DateTime('now');
+		$this->created = new \DateTimeImmutable('now');
+		$this->updated = new \DateTimeImmutable('now');
 
 		//Set collections
 		$this->applications = new ArrayCollection();
@@ -140,11 +140,11 @@ class Session {
 	/**
 	 * Set date
 	 *
-	 * @param \DateTime $date
+	 * @param \DateTimeImmutable $date
 	 *
 	 * @return Session
 	 */
-	public function setDate(\DateTime $date): Session {
+	public function setDate(\DateTimeImmutable $date): Session {
 		$this->date = $date;
 
 		return $this;
@@ -153,20 +153,20 @@ class Session {
 	/**
 	 * Get date
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getDate(): \DateTime {
+	public function getDate(): \DateTimeImmutable {
 		return $this->date;
 	}
 
 	/**
 	 * Set begin
 	 *
-	 * @param \DateTime $begin
+	 * @param \DateTimeImmutable $begin
 	 *
 	 * @return Session
 	 */
-	public function setBegin(?\DateTime $begin): Session {
+	public function setBegin(?\DateTimeImmutable $begin): Session {
 		$this->begin = $begin;
 
 		return $this;
@@ -175,18 +175,18 @@ class Session {
 	/**
 	 * Get begin
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getBegin(): ?\DateTime {
+	public function getBegin(): ?\DateTimeImmutable {
 		return $this->begin;
 	}
 
 	/**
 	 * Get start
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getStart(): \DateTime {
+	public function getStart(): \DateTimeImmutable {
 		//With start
 		if ($this->start !== null) {
 			return $this->start;
@@ -215,11 +215,11 @@ class Session {
 	/**
 	 * Set length
 	 *
-	 * @param \DateTime $length
+	 * @param \DateTimeImmutable $length
 	 *
 	 * @return Session
 	 */
-	public function setLength(?\DateTime $length): Session {
+	public function setLength(?\DateTimeImmutable $length): Session {
 		$this->length = $length;
 
 		return $this;
@@ -228,18 +228,18 @@ class Session {
 	/**
 	 * Get length
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getLength(): ?\DateTime {
+	public function getLength(): ?\DateTimeImmutable {
 		return $this->length;
 	}
 
 	/**
 	 * Get stop
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getStop(): \DateTime {
+	public function getStop(): \DateTimeImmutable {
 		//Check start
 		if ($this->stop !== null) {
 			return $this->stop;
@@ -459,11 +459,11 @@ class Session {
 	/**
 	 * Set locked
 	 *
-	 * @param \DateTime $locked
+	 * @param \DateTimeImmutable $locked
 	 *
 	 * @return Session
 	 */
-	public function setLocked(?\DateTime $locked): Session {
+	public function setLocked(?\DateTimeImmutable $locked): Session {
 		$this->locked = $locked;
 
 		return $this;
@@ -472,20 +472,20 @@ class Session {
 	/**
 	 * Get locked
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getLocked(): ?\DateTime {
+	public function getLocked(): ?\DateTimeImmutable {
 		return $this->locked;
 	}
 
 	/**
 	 * Set created
 	 *
-	 * @param \DateTime $created
+	 * @param \DateTimeImmutable $created
 	 *
 	 * @return Session
 	 */
-	public function setCreated(\DateTime $created): Session {
+	public function setCreated(\DateTimeImmutable $created): Session {
 		$this->created = $created;
 
 		return $this;
@@ -494,20 +494,20 @@ class Session {
 	/**
 	 * Get created
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getCreated(): \DateTime {
+	public function getCreated(): \DateTimeImmutable {
 		return $this->created;
 	}
 
 	/**
 	 * Set updated
 	 *
-	 * @param \DateTime $updated
+	 * @param \DateTimeImmutable $updated
 	 *
 	 * @return Session
 	 */
-	public function setUpdated(\DateTime $updated): Session {
+	public function setUpdated(\DateTimeImmutable $updated): Session {
 		$this->updated = $updated;
 
 		return $this;
@@ -516,9 +516,9 @@ class Session {
 	/**
 	 * Get updated
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getUpdated(): \DateTime {
+	public function getUpdated(): \DateTimeImmutable {
 		return $this->updated;
 	}
 
@@ -626,7 +626,7 @@ class Session {
 		//Check that we have a session instance
 		if (($session = $eventArgs->getObject()) instanceof Session) {
 			//Set updated value
-			$session->setUpdated(new \DateTime('now'));
+			$session->setUpdated(new \DateTimeImmutable('now'));
 		}
 	}
 

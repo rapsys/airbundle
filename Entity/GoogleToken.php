@@ -27,12 +27,12 @@ class GoogleToken {
 	/**
 	 * Create datetime
 	 */
-	private \DateTime $created;
+	private \DateTimeImmutable $created;
 
 	/**
 	 * Update datetime
 	 */
-	private \DateTime $updated;
+	private \DateTimeImmutable $updated;
 
 	/**
 	 * Google calendars collection
@@ -45,13 +45,13 @@ class GoogleToken {
 	 * @param User $user The user instance
 	 * @param string The token user mail
 	 * @param string The access token identifier
-	 * @param \DateTime The access token expires
+	 * @param \DateTimeImmutable The access token expires
 	 * @param ?string The refresh token identifier
 	 */
-	public function __construct(private User $user, private string $mail, private string $access, private \DateTime $expired, private ?string $refresh = null) {
+	public function __construct(private User $user, private string $mail, private string $access, private \DateTimeImmutable $expired, private ?string $refresh = null) {
 		//Set defaults
-		$this->created = new \DateTime('now');
-		$this->updated = new \DateTime('now');
+		$this->created = new \DateTimeImmutable('now');
+		$this->updated = new \DateTimeImmutable('now');
 
 		//Set collections
 		$this->googleCalendars = new ArrayCollection();
@@ -134,11 +134,11 @@ class GoogleToken {
 	/**
 	 * Set expired
 	 *
-	 * @param \DateTime $expired
+	 * @param \DateTimeImmutable $expired
 	 *
 	 * @return GoogleToken
 	 */
-	public function setExpired(\DateTime $expired): GoogleToken {
+	public function setExpired(\DateTimeImmutable $expired): GoogleToken {
 		$this->expired = $expired;
 
 		return $this;
@@ -147,20 +147,20 @@ class GoogleToken {
 	/**
 	 * Get expired
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getExpired(): \DateTime {
+	public function getExpired(): \DateTimeImmutable {
 		return $this->expired;
 	}
 
 	/**
 	 * Set created
 	 *
-	 * @param \DateTime $created
+	 * @param \DateTimeImmutable $created
 	 *
 	 * @return GoogleToken
 	 */
-	public function setCreated(\DateTime $created): GoogleToken {
+	public function setCreated(\DateTimeImmutable $created): GoogleToken {
 		$this->created = $created;
 
 		return $this;
@@ -169,20 +169,20 @@ class GoogleToken {
 	/**
 	 * Get created
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getCreated(): \DateTime {
+	public function getCreated(): \DateTimeImmutable {
 		return $this->created;
 	}
 
 	/**
 	 * Set updated
 	 *
-	 * @param \DateTime $updated
+	 * @param \DateTimeImmutable $updated
 	 *
 	 * @return GoogleToken
 	 */
-	public function setUpdated(\DateTime $updated): GoogleToken {
+	public function setUpdated(\DateTimeImmutable $updated): GoogleToken {
 		$this->updated = $updated;
 
 		return $this;
@@ -191,9 +191,9 @@ class GoogleToken {
 	/**
 	 * Get updated
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getUpdated(): \DateTime {
+	public function getUpdated(): \DateTimeImmutable {
 		return $this->updated;
 	}
 
@@ -257,7 +257,7 @@ class GoogleToken {
 		//Check that we have an snippet instance
 		if (($entity = $eventArgs->getObject()) instanceof GoogleToken) {
 			//Set updated value
-			return $entity->setUpdated(new \DateTime('now'));
+			return $entity->setUpdated(new \DateTimeImmutable('now'));
 		}
 	}
 }

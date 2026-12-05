@@ -32,12 +32,12 @@ class Location {
 	/**
 	 * Create datetime
 	 */
-	private \DateTime $created;
+	private \DateTimeImmutable $created;
 
 	/**
 	 * Update datetime
 	 */
-	private \DateTime $updated;
+	private \DateTimeImmutable $updated;
 
 	/**
 	 * Sessions collection
@@ -59,8 +59,8 @@ class Location {
 	 */
 	public function __construct(private string $title = '', private string $address = '', private string $zipcode = '0', private string $city = '', private string $latitude = '0', private string $longitude = '0', private bool $hotspot = false, private bool $indoor = false) {
 		//Set defaults
-		$this->created = new \DateTime('now');
-		$this->updated = new \DateTime('now');
+		$this->created = new \DateTimeImmutable('now');
+		$this->updated = new \DateTimeImmutable('now');
 
 		//Set collections
 		$this->sessions = new ArrayCollection();
@@ -278,11 +278,11 @@ class Location {
 	/**
 	 * Set created
 	 *
-	 * @param \DateTime $created
+	 * @param \DateTimeImmutable $created
 	 *
 	 * @return Location
 	 */
-	public function setCreated(\DateTime $created): Location {
+	public function setCreated(\DateTimeImmutable $created): Location {
 		$this->created = $created;
 
 		return $this;
@@ -291,20 +291,20 @@ class Location {
 	/**
 	 * Get created
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getCreated(): \DateTime {
+	public function getCreated(): \DateTimeImmutable {
 		return $this->created;
 	}
 
 	/**
 	 * Set updated
 	 *
-	 * @param \DateTime $updated
+	 * @param \DateTimeImmutable $updated
 	 *
 	 * @return Location
 	 */
-	public function setUpdated(\DateTime $updated): Location {
+	public function setUpdated(\DateTimeImmutable $updated): Location {
 		$this->updated = $updated;
 
 		return $this;
@@ -313,9 +313,9 @@ class Location {
 	/**
 	 * Get updated
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getUpdated(): \DateTime {
+	public function getUpdated(): \DateTimeImmutable {
 		return $this->updated;
 	}
 
@@ -432,7 +432,7 @@ class Location {
 		//Check that we have a location instance
 		if (($location = $eventArgs->getObject()) instanceof Location) {
 			//Set updated value
-			$location->setUpdated(new \DateTime('now'));
+			$location->setUpdated(new \DateTimeImmutable('now'));
 		}
 	}
 

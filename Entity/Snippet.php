@@ -70,12 +70,12 @@ class Snippet {
 	/**
 	 * Create datetime
 	 */
-	private \DateTime $created;
+	private \DateTimeImmutable $created;
 
 	/**
 	 * Update datetime
 	 */
-	private \DateTime $updated;
+	private \DateTimeImmutable $updated;
 
 	/**
 	 * Constructor
@@ -86,8 +86,8 @@ class Snippet {
 	 */
 	public function __construct(private string $locale, private Location $location, private User $user) {
 		//Set defaults
-		$this->created = new \DateTime('now');
-		$this->updated = new \DateTime('now');
+		$this->created = new \DateTimeImmutable('now');
+		$this->updated = new \DateTimeImmutable('now');
 	}
 
 	/**
@@ -321,11 +321,11 @@ class Snippet {
 	/**
 	 * Set created
 	 *
-	 * @param \DateTime $created
+	 * @param \DateTimeImmutable $created
 	 *
 	 * @return Snippet
 	 */
-	public function setCreated(\DateTime $created): Snippet {
+	public function setCreated(\DateTimeImmutable $created): Snippet {
 		$this->created = $created;
 
 		return $this;
@@ -334,20 +334,20 @@ class Snippet {
 	/**
 	 * Get created
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getCreated(): \DateTime {
+	public function getCreated(): \DateTimeImmutable {
 		return $this->created;
 	}
 
 	/**
 	 * Set updated
 	 *
-	 * @param \DateTime $updated
+	 * @param \DateTimeImmutable $updated
 	 *
 	 * @return Snippet
 	 */
-	public function setUpdated(\DateTime $updated): Snippet {
+	public function setUpdated(\DateTimeImmutable $updated): Snippet {
 		$this->updated = $updated;
 
 		return $this;
@@ -356,9 +356,9 @@ class Snippet {
 	/**
 	 * Get updated
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getUpdated(): \DateTime {
+	public function getUpdated(): \DateTimeImmutable {
 		return $this->updated;
 	}
 
@@ -413,7 +413,7 @@ class Snippet {
 		//Check that we have an snippet instance
 		if (($snippet = $eventArgs->getObject()) instanceof Snippet) {
 			//Set updated value
-			$snippet->setUpdated(new \DateTime('now'));
+			$snippet->setUpdated(new \DateTimeImmutable('now'));
 		}
 	}
 }

@@ -27,12 +27,12 @@ class Dance {
 	/**
 	 * Create datetime
 	 */
-	private \DateTime $created;
+	private \DateTimeImmutable $created;
 
 	/**
 	 * Update datetime
 	 */
-	private \DateTime $updated;
+	private \DateTimeImmutable $updated;
 
 	/**
 	 * Applications collection
@@ -52,8 +52,8 @@ class Dance {
 	 */
 	public function __construct(private string $name, private string $type) {
 		//Set defaults
-		$this->created = new \DateTime('now');
-		$this->updated = new \DateTime('now');
+		$this->created = new \DateTimeImmutable('now');
+		$this->updated = new \DateTimeImmutable('now');
 
 		//Set collections
 		$this->applications = new ArrayCollection();
@@ -116,11 +116,11 @@ class Dance {
 	/**
 	 * Set created
 	 *
-	 * @param \DateTime $created
+	 * @param \DateTimeImmutable $created
 	 *
 	 * @return Dance
 	 */
-	public function setCreated(\DateTime $created): Dance {
+	public function setCreated(\DateTimeImmutable $created): Dance {
 		$this->created = $created;
 
 		return $this;
@@ -129,20 +129,20 @@ class Dance {
 	/**
 	 * Get created
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getCreated(): \DateTime {
+	public function getCreated(): \DateTimeImmutable {
 		return $this->created;
 	}
 
 	/**
 	 * Set updated
 	 *
-	 * @param \DateTime $updated
+	 * @param \DateTimeImmutable $updated
 	 *
 	 * @return Dance
 	 */
-	public function setUpdated(\DateTime $updated): Dance {
+	public function setUpdated(\DateTimeImmutable $updated): Dance {
 		$this->updated = $updated;
 
 		return $this;
@@ -151,9 +151,9 @@ class Dance {
 	/**
 	 * Get updated
 	 *
-	 * @return \DateTime
+	 * @return \DateTimeImmutable
 	 */
-	public function getUpdated(): \DateTime {
+	public function getUpdated(): \DateTimeImmutable {
 		return $this->updated;
 	}
 
@@ -240,7 +240,7 @@ class Dance {
 		//Check that we have a dance instance
 		if (($dance = $eventArgs->getObject()) instanceof Dance) {
 			//Set updated value
-			$dance->setUpdated(new \DateTime('now'));
+			$dance->setUpdated(new \DateTimeImmutable('now'));
 		}
 	}
 
