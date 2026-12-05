@@ -60,14 +60,14 @@ class SessionType extends AbstractType {
 					//Add slot field
 					->add('slot', EntityType::class, ['class' => 'Rapsys\AirBundle\Entity\Slot', 'attr' => ['placeholder' => 'Your slot'], 'constraints' => [new NotBlank(null, 'Please provide your slot')], 'choice_translation_domain' => true, 'data' => $options['slot_default']])
 					//Add date field
-					->add('date', DateType::class, ['attr' => ['placeholder' => 'Your date', 'class' => 'date'], 'html5' => true, 'input' => 'datetime', 'widget' => 'single_text', 'format' => 'yyyy-MM-dd', 'data' => $options['date'], 'constraints' => [new NotBlank(null, 'Please provide your date'), new Type(['type' => \DateTime::class, 'message' => 'Your date doesn\'t seems to be valid'])]]);
+					->add('date', DateType::class, ['attr' => ['placeholder' => 'Your date', 'class' => 'date'], 'html5' => true, 'input' => 'datetime', 'widget' => 'single_text', 'format' => 'yyyy-MM-dd', 'data' => $options['date'], 'constraints' => [new NotBlank(null, 'Please provide your date'), new Type(['type' => [\DateTime::class, \DateTimeImmutable::class], 'message' => 'Your date doesn\'t seems to be valid'])]]);
 			}
 
 			$builder
 				//TODO: avertissement + minimum et maximum ???
-				->add('begin', TimeType::class, ['attr' => ['placeholder' => 'Your begin', 'class' => 'time'], 'html5' => true, 'input' => 'datetime', 'widget' => 'single_text', 'data' => $options['begin'], 'constraints' => [new NotBlank(null, 'Please provide your begin'), new Type(['type' => \DateTime::class, 'message' => 'Your begin doesn\'t seems to be valid'])]])
+				->add('begin', TimeType::class, ['attr' => ['placeholder' => 'Your begin', 'class' => 'time'], 'html5' => true, 'input' => 'datetime', 'widget' => 'single_text', 'data' => $options['begin'], 'constraints' => [new NotBlank(null, 'Please provide your begin'), new Type(['type' => [\DateTime::class, \DateTimeImmutable::class], 'message' => 'Your begin doesn\'t seems to be valid'])]])
 				//TODO: avertissement + minimum et maximum ???
-				->add('length', TimeType::class, ['attr' => ['placeholder' => 'Your length', 'class' => 'time'], 'html5' => true, 'input' => 'datetime', 'widget' => 'single_text', 'data' => $options['length'], 'constraints' => [new NotBlank(null, 'Please provide your length'), new Type(['type' => \DateTime::class, 'message' => 'Your length doesn\'t seems to be valid'])]])
+				->add('length', TimeType::class, ['attr' => ['placeholder' => 'Your length', 'class' => 'time'], 'html5' => true, 'input' => 'datetime', 'widget' => 'single_text', 'data' => $options['length'], 'constraints' => [new NotBlank(null, 'Please provide your length'), new Type(['type' => [\DateTime::class, \DateTimeImmutable::class], 'message' => 'Your length doesn\'t seems to be valid'])]])
 				->add('modify', SubmitType::class, ['label' => 'Modify', 'attr' => ['class' => 'submit']]);
 		}
 
@@ -125,13 +125,13 @@ class SessionType extends AbstractType {
 		$resolver->setAllowedTypes('dance_favorites', 'array');
 
 		//Add date
-		$resolver->setAllowedTypes('date', 'datetime');
+		$resolver->setAllowedTypes('date', [\DateTime::class, \DateTimeImmutable::class]);
 
 		//Add begin
-		$resolver->setAllowedTypes('begin', 'datetime');
+		$resolver->setAllowedTypes('begin', [\DateTime::class, \DateTimeImmutable::class]);
 
 		//Add length
-		$resolver->setAllowedTypes('length', 'datetime');
+		$resolver->setAllowedTypes('length', [\DateTime::class, \DateTimeImmutable::class]);
 
 		//Add cancel
 		$resolver->setAllowedTypes('cancel', 'boolean');
